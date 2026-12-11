@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>맘스픽 핫딜노트 · 오늘의 핫딜 모아보기</title>
+<meta name="description" content="매일 놓치면 아까운 생활·살림 특가만 골라 담은 맘스픽 핫딜노트(@momspick_deal). 오늘의 쿠팡 핫딜을 한 페이지에서 모아 봅니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="맘스픽 핫딜노트 · 오늘의 핫딜 모아보기">
+<meta property="og:description" content="매일 놓치면 아까운 생활·살림 특가만 쏙 골라 드려요. 오늘의 핫딜을 한 페이지에서 모아 봅니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#111111;
+    --card:#1C1C1E;
+    --card2:#242426;
+    --line:#2E2E31;
+    --text:#F2F2F4;
+    --sub:#A1A1A8;
+    --yellow:#F5C518;
+    --coupang:#E52528;
+    --ig1:#F58529;
+    --ig2:#DD2A7B;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+  /* ---------- 대가성 고지(맨 위, 큼직하게) ---------- */
+  .aff-top{
+    margin:0;padding:13px 16px;
+    background:linear-gradient(180deg,#2B2510,#1B1A14);
+    border-bottom:1px solid #4A3F1A;
+  }
+  .aff-top .box{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:flex-start}
+  .aff-top .badge{
+    flex:0 0 auto;margin-top:1px;
+    padding:4px 9px;border-radius:8px;
+    background:var(--yellow);color:#141414;
+    font-size:12px;font-weight:800;letter-spacing:.02em;
+  }
+  .aff-top p{margin:0;font-size:13.5px;line-height:1.55;color:#F3E9C6;font-weight:600;letter-spacing:-.01em}
+  .aff-top p .sm{display:block;margin-top:3px;font-size:11.5px;font-weight:400;color:#BFB48C}
+  .aff-top a{color:#E8DCB2;text-decoration:underline;white-space:nowrap}
+
+  /* ---------- header ---------- */
+  header.top{padding:18px 0 6px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);letter-spacing:.08em;text-transform:uppercase}
+  .brand b{color:var(--yellow);letter-spacing:0}
+  h1{font-size:24px;line-height:1.32;margin:10px 0 6px;letter-spacing:-.02em}
+  h1 span{color:var(--yellow)}
+  .lead{margin:0;color:var(--sub);font-size:13.5px}
+  .lead .handle{color:#D6D6DC;font-weight:600}
+
+  /* ---------- 오늘 날짜·요약 바 ---------- */
+  .bar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin:14px 0 0;padding:11px 13px;border-radius:13px;
+    background:#171719;border:1px solid var(--line);
+    font-size:12.5px;color:var(--sub);
+  }
+  .bar b{color:var(--text);font-weight:700}
+  .bar .cnt{
+    flex:0 0 auto;padding:3px 9px;border-radius:999px;
+    background:#26262A;border:1px solid #303036;color:#D6D6DC;font-size:11.5px;font-weight:700;
+  }
+
+  /* ---------- 핫딜 카드 영역 ---------- */
+  .sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:20px 0 10px}
+  .sec-title h2{margin:0;font-size:17px;letter-spacing:-.01em}
+  .sec-title h2 span{color:var(--yellow)}
+  .sec-title small{font-size:11.5px;color:var(--sub)}
+
+  .deal-grid{display:grid;gap:14px}
+
+  /* 핫딜 카드 1장 (아래 주석의 템플릿 구조와 짝을 이룹니다) */
+  .deal{
+    display:flex;flex-direction:column;
+    background:var(--card);border:1px solid #26262A;border-radius:18px;overflow:hidden;
+  }
+  .deal-thumb{
+    position:relative;display:block;aspect-ratio:4 / 3;overflow:hidden;
+    background:linear-gradient(160deg,#2A2A30,#17171A);text-decoration:none;
+  }
+  .deal-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .deal-off{
+    position:absolute;top:10px;left:10px;
+    padding:6px 10px;border-radius:10px;
+    background:var(--coupang);color:#fff;
+    font-size:15px;font-weight:800;letter-spacing:-.01em;
+    box-shadow:0 4px 12px rgba(0,0,0,.4);
+  }
+  .deal-tag{
+    position:absolute;bottom:10px;left:10px;
+    padding:4px 9px;border-radius:8px;
+    background:rgba(17,17,17,.82);border:1px solid rgba(245,197,24,.45);
+    color:#FFE9A8;font-size:11px;font-weight:700;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  }
+  .deal-body{display:flex;flex-direction:column;gap:0;padding:13px 14px 14px;min-width:0}
+  .deal-name{margin:0;font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+  .deal-name small{display:block;margin-top:3px;font-size:11.5px;color:var(--sub);font-weight:400}
+  .price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+  .price-was{font-size:12.5px;color:#7C7C84;text-decoration:line-through}
+  .price-now{font-size:20px;font-weight:800;color:var(--yellow);letter-spacing:-.02em}
+  .price-rate{font-size:11px;font-weight:800;color:#FFD9D9;background:#7A1F1F;padding:2px 7px;border-radius:6px}
+  .deal-meta{margin:7px 0 0;font-size:11.5px;color:#B9B9C2}
+  .deal-go{
+    display:block;margin-top:12px;padding:13px 6px;border-radius:13px;
+    text-align:center;text-decoration:none;
+    background:var(--coupang);color:#fff;
+    font-size:14px;font-weight:800;letter-spacing:-.01em;
+  }
+  .deal-go:active{filter:brightness(.93)}
+  .deal-go span{font-weight:600;font-size:11.5px;opacity:.9;margin-left:4px}
+  .deal-note{margin:8px 0 0;font-size:10.5px;color:#8F8F97;line-height:1.5}
+
+  /* ---------- 아직 핫딜이 없을 때 ---------- */
+  .empty{
+    padding:38px 18px;border-radius:18px;text-align:center;
+    background:#171719;border:1px dashed #303036;
+  }
+  .empty .ico{font-size:34px;line-height:1;display:block;margin-bottom:12px}
+  .empty b{display:block;font-size:15.5px;color:var(--text);margin-bottom:7px;letter-spacing:-.01em}
+  .empty p{margin:0 auto;max-width:420px;font-size:12.5px;color:var(--sub);line-height:1.7}
+  .empty .soon{
+    display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;
+    background:#26262A;border:1px solid #303036;color:#D6D6DC;font-size:11.5px;font-weight:700;
+  }
+
+  /* ---------- 인스타그램 ---------- */
+  .ig{
+    display:flex;align-items:center;gap:12px;margin-top:20px;padding:15px;
+    border-radius:16px;text-decoration:none;
+    background:linear-gradient(150deg,#241A1D,#17171A);border:1px solid #3A2A31;
+  }
+  .ig .mark{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;font-size:21px;
+    background:linear-gradient(135deg,var(--ig1),var(--ig2));
+  }
+  .ig .t{font-size:13.5px;color:#F0F0F3;font-weight:700;line-height:1.4}
+  .ig .s{display:block;margin-top:2px;font-size:11.5px;color:var(--sub);font-weight:400}
+  .ig .arw{margin-left:auto;flex:0 0 auto;color:#F7A8C4;font-size:18px;font-weight:800}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:22px;padding-top:16px;border-top:1px solid #232326;color:#8F8F97;font-size:11.5px;line-height:1.7}
+  footer p{margin:0 0 8px}
+  footer .notice{color:#C9C9D0}
+  footer strong{color:#E6E6EA}
+  footer a{color:#BDBDC6;text-decoration:underline}
+
+  @media (min-width:620px){
+    h1{font-size:28px}
+    .deal-grid{grid-template-columns:1fr 1fr}
+    .aff-top p{font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 맨 위 대가성 고지 (공정위 지침 · 첫 화면 상단) ===== -->
+<div class="aff-top">
+  <div class="box">
+    <span class="badge">광고</span>
+    <p>
+      이 포스팅은 <b>쿠팡 파트너스 활동</b>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      <br>이 포스팅은 <b>토스쇼핑 쉐어링크 활동</b>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      <span class="sm">구매하실 때 내는 금액은 그대로이며, 이 페이지가 일정액의 수수료를 받습니다. <a href="#affiliate-disclosure">자세히</a></span>
+    </p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand"><b>MOMSPICK</b> DEAL NOTE</div>
+    <h1>🛒 맘스픽 <span>핫딜노트</span></h1>
+    <p class="lead"><span class="handle">@momspick_deal</span> · 오늘의 핫딜 모아보기 — 매일 놓치면 아까운 생활·살림 특가만 쏙 골라 담았어요.</p>
+    <a href="https://open.kakao.com/o/gWUiMPZi" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;padding:13px 16px;border-radius:14px;background:#FEE500;color:#191919;font-size:14.5px;font-weight:800;text-decoration:none;letter-spacing:-.01em">💬 실시간 핫딜 카톡 오픈채팅방 바로 입장하기 →</a>
+  </header>
+
+  <div class="bar">
+    <span><b>오늘의 핫딜</b>을 한곳에 모았어요</span>
+    <span class="cnt">오늘 핫딜 20개</span>
+  </div>
+
+  <div class="sec-title">
+    <h2>오늘의 <span>핫딜</span></h2>
+    <small>새 특가가 올라오면 이곳에 차례로 담겨요</small>
+  </div>
+
+  <!-- ============================================================
+       핫딜 카드가 들어가는 자리입니다.
+       카드를 추가할 때는 아래 <div class="empty"> ... </div> 안내 상자를
+       지우거나 hidden 속성을 붙여 주세요.
+       ============================================================ -->
+  <div class="deal-grid" id="dealGrid">
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://toss.shopping/_m/rg0Zha5e" target="_blank" rel="noopener sponsored nofollow" aria-label="리스앤리드 파이토 PDRN 글로우 세럼 토스쇼핑에서 보기">
+        <img src="https://resources-fe.toss.im/image-optimize/width=800,quality=75/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-08-04%2F6010e66e-eb67-40b4-ab83-beda6a45a762.jpeg" alt="리스앤리드 파이토 PDRN 글로우 세럼" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">84%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">리스앤리드 파이토 PDRN 글로우 세럼<small>30ml · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-now">6,353원</span>
+          <span class="price-rate">토스 표시 84% 특가</span>
+        </div>
+        <p class="deal-meta">토스쇼핑 카드에 '84% 특가'로 표시됨 · 후기 4.6점(724개) · 내일 도착 · 토스 카드에 정가는 표시되지 않아 정가는 확인 못 했어요</p>
+        <a class="deal-go" href="https://toss.shopping/_m/rg0Zha5e" target="_blank" rel="noopener sponsored nofollow">토스쇼핑에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-07 아침 토스쇼핑 카드 기준입니다. 할인율은 토스쇼핑이 표시한 값이며, 정가는 확인하지 못했습니다. 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 토스쇼핑 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://toss.shopping/_m/f8wkNHQh" target="_blank" rel="noopener sponsored nofollow" aria-label="서귀포 조생 감귤 토스쇼핑에서 보기">
+        <img src="https://resources-fe.toss.im/image-optimize/width=800,quality=75/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-11-12%2F825daeff-7676-4ebe-9877-62eea3834a46.jpeg" alt="서귀포 조생 감귤" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">70%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">서귀포 조생 감귤<small>최고 15Brix · 10kg · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-now">11,800원</span>
+          <span class="price-rate">토스 표시 70% 특가</span>
+        </div>
+        <p class="deal-meta">토스쇼핑 카드에 '70% 특가'로 표시됨 · 후기 4.3점(4,900개) · 토스 카드에 정가는 표시되지 않아 정가는 확인 못 했어요</p>
+        <a class="deal-go" href="https://toss.shopping/_m/f8wkNHQh" target="_blank" rel="noopener sponsored nofollow">토스쇼핑에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-07 아침 토스쇼핑 카드 기준입니다. 할인율은 토스쇼핑이 표시한 값이며, 정가는 확인하지 못했습니다. 과일은 크기와 상태가 조금씩 다를 수 있어요. 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 토스쇼핑 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jgTtuKlFW8" target="_blank" rel="noopener sponsored nofollow" aria-label="남양과수원 복숭아 쿠팡에서 보기">
+        <img src="https://t2c.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/93957595402113-8c4589fc-1b28-4d69-958c-55d979d9fd71.jpg" alt="남양과수원 복숭아" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">64%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">남양과수원 복숭아<small>190ml × 24개</small></h3>
+        <div class="price-row">
+          <span class="price-was">14,900원</span>
+          <span class="price-now">5,250원</span>
+          <span class="price-rate">64%</span>
+        </div>
+        <p class="deal-meta">쿠팡 쿠폰 적용가 · 쿠폰 없이는 6,900원(53%) · 개당 약 219원 · 상품평 3만여 개 · 한 달간 4,000명 이상 구매(쿠팡 표시) · 와우회원 무료배송</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jgTtuKlFW8" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-07 아침 쿠팡 상품 페이지 기준입니다(정가는 쿠팡 표시 정가, 5,250원은 쿠팡 쿠폰이 적용된 가격이라 상품 페이지에서 쿠폰 받기가 필요할 수 있어요). 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jgTuotKcvs" target="_blank" rel="noopener sponsored nofollow" aria-label="닥터유 다이제 오리지널 쿠팡에서 보기">
+        <img src="https://t2a.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/2c98/b69eeb6384e5620bb7ee9a079442826d7459df7e9a0c988051b05c9c4e59.jpg" alt="닥터유 다이제 오리지널" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">59%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">닥터유 다이제 오리지널<small>351g · 2개</small></h3>
+        <div class="price-row">
+          <span class="price-was">11,240원</span>
+          <span class="price-now">4,590원</span>
+          <span class="price-rate">59%</span>
+        </div>
+        <p class="deal-meta">쿠팡 쿠폰 적용가 · 쿠폰 없이는 5,870원(47%) · 상품평 2.9만여 개 · 한 달간 5,000명 이상 구매(쿠팡 표시) · 와우회원 무료배송</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jgTuotKcvs" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-07 아침 쿠팡 상품 페이지 기준입니다(정가는 쿠팡 표시 정가, 4,590원은 쿠팡 쿠폰이 적용된 가격이라 상품 페이지에서 쿠폰 받기가 필요할 수 있어요). 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://toss.shopping/_m/hYrSqgaj" target="_blank" rel="noopener sponsored nofollow" aria-label="맥콜 제로 토스쇼핑에서 보기">
+        <img src="https://resources-fe.toss.im/image-optimize/width=800,quality=75/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2025-05-29%2F22146b52-6c9e-45ad-98f5-1970df704069.jpeg" alt="맥콜 제로" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">27%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">맥콜 제로<small>250ml · 30개</small></h3>
+        <div class="price-row">
+          <span class="price-was">15,190원</span>
+          <span class="price-now">11,150원</span>
+          <span class="price-rate">쿠팡보다 27%↓</span>
+        </div>
+        <p class="deal-meta">취소선 15,190원은 쿠팡의 같은 상품(250ml 30개) 판매가 · 토스쇼핑 후기 4.8점(10,757개) · 내일 도착</p>
+        <a class="deal-go" href="https://toss.shopping/_m/hYrSqgaj" target="_blank" rel="noopener sponsored nofollow">토스쇼핑에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-07 아침 기준입니다. 쿠팡 판매가(15,190원)와 토스쇼핑 카드 가격(11,150원)을 비교한 값이며, 정가 대비 할인율은 아닙니다. 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 토스쇼핑 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jf8jZIFgS4" target="_blank" rel="noopener sponsored nofollow" aria-label="크리스마스 나노블럭 12종세트 쿠팡에서 보기">
+        <img src="https://thumbnail4.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/5a5a/ebdc0133f935a41490ebc360e3c53e25da5d778c304134d4edbfe3f4ed07.png" alt="크리스마스 나노블럭 12종세트" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">23%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">크리스마스 나노블럭 12종세트<small>1개</small></h3>
+        <div class="price-row">
+          <span class="price-was">20,640원</span>
+          <span class="price-now">15,700원</span>
+          <span class="price-rate">23%</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 15,600원 · 지금 쿠팡 표시가는 15,700원 · 지름알림 커뮤니티 반응 요약에서 '추천해요'로 표시됨</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jf8jZIFgS4" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 저녁 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jf8iLc5BS0" target="_blank" rel="noopener sponsored nofollow" aria-label="이장님과자점 이장님 두부과자 쿠팡에서 보기">
+        <img src="https://thumbnail1.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/66e76051-59a8-4eeb-bd71-945057ca310610842062594294654329.png" alt="이장님과자점 이장님 두부과자" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">이장님과자점 이장님 두부과자<small>80g · 10개</small></h3>
+        <div class="price-row">
+          <span class="price-now">11,300원</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 10,030원(1팩당 약 1,030원, 지름알림 기준 지난 1년 핫딜 중 가장 싼 가격) · 지금 쿠팡 표시가는 11,300원(1팩당 약 1,130원)</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jf8iLc5BS0" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 저녁 쿠팡 판매가 기준입니다. 쿠팡에 표시된 정가 할인율은 없습니다. 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jf8kIVm428" target="_blank" rel="noopener sponsored nofollow" aria-label="좋은기븐 산리오 메탈포장지 시나모롤하늘 쿠팡에서 보기">
+        <img src="https://thumbnail15.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/1db7/e243130c81d873ce3ee2be20ac8ab80e88e75e3e9fc1f53f05adbce4717c.jpg" alt="좋은기븐 산리오 메탈포장지 시나모롤하늘" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">좋은기븐 산리오 메탈포장지 (시나모롤하늘)<small>53cm x 12m · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-now">3,880원</span>
+        </div>
+        <p class="deal-meta">핫딜 공유가와 같은 가격 · 지름알림 댓글에서 4명이 샀다고 함 · 쿠팡 일반판매자 상품이라 캐릭터/색 옵션은 쿠팡 페이지에서 확인해 주세요</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jf8kIVm428" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 저녁 쿠팡 판매가 기준입니다. 쿠팡에 표시된 정가 할인율은 없습니다. 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jfz3EGXaqO" target="_blank" rel="noopener sponsored nofollow" aria-label="세타필 모이스춰라이징 로션 쿠팡에서 보기">
+        <img src="https://t4a.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/77276365654004-a842d9c0-df4d-44fe-82a3-5dc3bc7ba775.jpg" alt="세타필 모이스춰라이징 로션" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">61%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">세타필 모이스춰라이징 로션<small>591ml · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-was">24,500원</span>
+          <span class="price-now">9,360원</span>
+          <span class="price-rate">61%</span>
+        </div>
+        <p class="deal-meta">지름알림 기준 지난 1년 핫딜 중 가장 싼 가격으로 표시됨</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jfz3EGXaqO" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 오전 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jfz2sEucTs" target="_blank" rel="noopener sponsored nofollow" aria-label="샘표 토장 쿠팡에서 보기">
+        <img src="https://t4c.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/f77b/b62d1048138ebec348f9a0e10c5083e96ae9c536ca8d7a831fd19bb7dcd8.jpg" alt="샘표 토장" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">61%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">샘표 토장<small>1.9kg · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-was">22,900원</span>
+          <span class="price-now">8,780원</span>
+          <span class="price-rate">61%</span>
+        </div>
+        <p class="deal-meta">지름알림에 초대박딜로 올라온 핫딜 (평소 대비 20% 저렴 표시)</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jfz2sEucTs" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 오전 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jfz6XSLoQK" target="_blank" rel="noopener sponsored nofollow" aria-label="마루코메 요리정의 맛 모듬 파 + 두부 + 미역 + 유부 쿠팡에서 보기">
+        <img src="https://thumbnail10.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/bf21/e986dbb9040ac7403c9449b01caae824719be6305199eb67229f02f520c9.jpg" alt="마루코메 요리정의 맛 모듬 파 + 두부 + 미역 + 유부" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">31%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">마루코메 요리정의 맛 모듬 파 + 두부 + 미역 + 유부<small>24개입 · 2개</small></h3>
+        <div class="price-row">
+          <span class="price-was">14,660원</span>
+          <span class="price-now">9,970원</span>
+          <span class="price-rate">31%</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 가격과 지금 쿠팡 표시가가 같은 9,970원</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jfz6XSLoQK" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 오전 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jfz5vyGHOS" target="_blank" rel="noopener sponsored nofollow" aria-label="쿠팡 베이직 천연펄프 3겹 롤 화장지 쿠팡에서 보기">
+        <img src="https://t3c.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/515679525385799-751eee87-4f8c-4bcc-9784-4e2403f5c115.jpg" alt="쿠팡 베이직 천연펄프 3겹 롤 화장지" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">37%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">쿠팡 베이직 천연펄프 3겹 롤 화장지<small>30m · 30개입 · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-was">18,900원</span>
+          <span class="price-now">11,890원</span>
+          <span class="price-rate">37%</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 가격은 10,990원 · 지금 쿠팡 표시가는 11,890원 (롤당 약 396원)</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jfz5vyGHOS" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-06 오전 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jetopowXGS" target="_blank" rel="noopener sponsored nofollow" aria-label="풀무원 진한사골곰탕 쿠팡에서 보기">
+        <img src="https://t3a.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/255529106486835-59b322d0-4524-480a-ab7d-fd90bf803e3a.png" alt="풀무원 진한사골곰탕" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">57%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">풀무원 진한사골곰탕<small>500g · 4개</small></h3>
+        <div class="price-row">
+          <span class="price-was">7,920원</span>
+          <span class="price-now">3,360원</span>
+          <span class="price-rate">57%</span>
+        </div>
+        <p class="deal-meta">핫딜로 올라온 상품 · 개당 840원</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jetopowXGS" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-05 저녁 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jetprp8fWC" target="_blank" rel="noopener sponsored nofollow" aria-label="첫맛 가쓰오 육수 진국 쿠팡에서 보기">
+        <img src="https://thumbnail14.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/90322937625005-63bfe9c4-44c6-4a59-87f7-226b208c3ec9.jpg" alt="첫맛 가쓰오 육수 진국" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">50%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">첫맛 가쓰오 육수 진국<small>1L · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-was">8,500원</span>
+          <span class="price-now">4,250원</span>
+          <span class="price-rate">50%</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 가격은 4,160원 · 지금 쿠팡 표시가는 4,250원</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jetprp8fWC" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-05 저녁 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jetqeURE96" target="_blank" rel="noopener sponsored nofollow" aria-label="스프라이트 제로 사이다 with TEA 쿠팡에서 보기">
+        <img src="https://t3c.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/05/19/18/1/b5de012e-d332-49ab-9be4-5e6b00896427.jpg" alt="스프라이트 제로 사이다 with TEA" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">41%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">스프라이트 제로 사이다 with TEA<small>350ml · 24개</small></h3>
+        <div class="price-row">
+          <span class="price-was">23,000원</span>
+          <span class="price-now">13,460원</span>
+          <span class="price-rate">41%</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 가격은 12,710원 · 지금 쿠팡 표시가는 13,460원(개당 약 561원)</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jetqeURE96" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-05 저녁 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jetq2dKQJo" target="_blank" rel="noopener sponsored nofollow" aria-label="내손품 naespor 스마트폰 터치 기모 방한장갑 쿠팡에서 보기">
+        <img src="https://thumbnail1.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/901f/2a5abb3454bf786f38dd246d3bca65a3c2abe8c0d4fc90865dadb08ba0a3.png" alt="내손품 naespor 스마트폰 터치 기모 방한장갑" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">65%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">내손품 naespor 스마트폰 터치 기모 방한장갑<small>2개 · 블랙</small></h3>
+        <div class="price-row">
+          <span class="price-was">20,000원</span>
+          <span class="price-now">6,900원</span>
+          <span class="price-rate">65%</span>
+        </div>
+        <p class="deal-meta">핫딜로 올라온 상품 · 지금 쿠팡 판매가 기준</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jetq2dKQJo" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-05 저녁 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jety1603YO" target="_blank" rel="noopener sponsored nofollow" aria-label="온종일화롯불 포켓형 핫팩 쿠팡에서 보기">
+        <img src="https://thumbnail4.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/1828d8e0-1868-48d4-af1b-b334f25276f814864261511470968766.png" alt="온종일화롯불 포켓형 핫팩" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-off">59%</span>
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">온종일화롯불 포켓형 핫팩<small>100g · 30개</small></h3>
+        <div class="price-row">
+          <span class="price-was">17,800원</span>
+          <span class="price-now">7,190원</span>
+          <span class="price-rate">59%</span>
+        </div>
+        <p class="deal-meta">핫딜로 올라온 상품 · 개당 약 240원</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jety1603YO" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-05 저녁 쿠팡 판매가 기준입니다(정가는 쿠팡 표시 정가). 핫딜로 올라온 상품이며 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jbgMerVEqq" target="_blank" rel="noopener sponsored nofollow" aria-label="폴라도레 1+1 목편한 경추 베개 인체공학 사계절 꿀잠 수면 배개 쿠팡에서 보기">
+        <img src="https://t5a.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/21c8/b27d18ae9ab8da01a70f83634986b17dba19542f2310ef036154d6319cd4.jpg" alt="폴라도레 1+1 목편한 경추 베개 인체공학 사계절 꿀잠 수면 배개" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">폴라도레 1+1 목편한 경추 베개 인체공학 사계절 꿀잠 수면 배개<small>2개 · 아이보리</small></h3>
+        <div class="price-row">
+          <span class="price-now">19,900원</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 가격 · 지금 쿠팡 표시가는 25,800원</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jbgMerVEqq" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-03 저녁 기준입니다. 핫딜 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://link.coupang.com/a/jbgMIVOWrY" target="_blank" rel="noopener sponsored nofollow" aria-label="Apple 60W USB-C 충전 케이블 쿠팡에서 보기">
+        <img src="https://thumbnail7.coupangcdn.com/thumbnails/remote/640x640ex/image/1025_amir_coupang_oct_80k/48c0/e9e3b521a5421706c29b776544b445822d155a7e506a7ceabe021e537f8b.jpg" alt="Apple 60W USB-C 충전 케이블" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-tag">오늘의 핫딜</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">Apple 60W USB-C 충전 케이블<small>1m · 화이트 · 1개</small></h3>
+        <div class="price-row">
+          <span class="price-now">14,900원</span>
+        </div>
+        <p class="deal-meta">핫딜 공유 당시 가격 · 지금 쿠팡 표시가는 18,900원</p>
+        <a class="deal-go" href="https://link.coupang.com/a/jbgMIVOWrY" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-03 저녁 기준입니다. 핫딜 가격은 시간이 지나면 다시 오를 수 있어요. 구매 전 쿠팡 상품 페이지에서 가격을 꼭 확인해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="deal">
+      <a class="deal-thumb" href="https://toss.shopping/_m/b6mcehtz" target="_blank" rel="noopener sponsored nofollow" aria-label="베라 무해력 4ZERO 뽑아쓰는 키친타월 토스쇼핑에서 보기">
+        <img src="https://resources-fe.toss.im/image-optimize/width=560,quality=75/https%3A%2F%2Fshopping.toss.im%2Flive%2Ftemp%2F2026-09-25%2Fe9e711ae-fb9a-486e-8229-791863c01b79.png" alt="베라 무해력 4ZERO 뽑아쓰는 키친타월" loading="lazy" width="600" height="450" referrerpolicy="no-referrer">
+        <span class="deal-tag">토스쇼핑 특가</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">베라 무해력 4ZERO 뽑아쓰는 키친타월<small>3겹 · 100매 × 18팩</small></h3>
+        <div class="price-row">
+          <span class="price-now">10,900원</span>
+        </div>
+        <p class="deal-meta">토스쇼핑 표시 &quot;30일 내 최저가&quot; · 별점 4.8 (후기 2,052개)</p>
+        <a class="deal-go" href="https://toss.shopping/_m/b6mcehtz" target="_blank" rel="noopener sponsored nofollow" style="background:#3182F6">토스쇼핑에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-03 저녁 토스쇼핑 표시 가격 기준입니다. 토스쇼핑 특가는 시간이 지나면 다시 오를 수 있고 수량이 소진될 수 있어요. 구매 전 상품 페이지에서 가격을 확인해 주세요.</p>
+      </div>
+    </div>
+
+<!-- ============================================================
+         HOT DEAL CARD TEMPLATE
+         ─ 복사해서 <div class="deal-grid"> 안, 안내 상자 대신 붙여넣으세요.
+         ─ 사진: img 폴더에 상품 사진을 올리고 파일명을 적습니다.
+                 (예: img/2026-12-04-wipes.jpg · 가로 600px 이상 권장)
+         ─ 할인율: (정가 − 할인가) ÷ 정가 × 100, 반올림한 숫자를 적습니다.
+         ─ 구매 링크: 쿠팡 파트너스 단축 링크(link.coupang.com/a/…) 또는
+                     토스쇼핑 쉐어링크를 넣고, rel="noopener sponsored nofollow"를 꼭 붙입니다.
+         ─ 카드 순서가 곧 페이지 순서입니다. 새 핫딜은 맨 위에 넣으면 최신순이 됩니다.
+         ─ 가격은 확인한 날짜와 조건(와우회원가 등)을 deal-note에 꼭 적어 주세요.
+         ============================================================
+    <div class="deal">
+      <a class="deal-thumb" href="여기에-구매링크" target="_blank" rel="noopener sponsored nofollow" aria-label="상품명 쿠팡에서 보기">
+        <img src="img/상품사진.jpg" alt="상품명을 적어 주세요" loading="lazy" width="600" height="450">
+        <span class="deal-off">52%</span>
+        <span class="deal-tag">오늘의 특가</span>
+      </a>
+      <div class="deal-body">
+        <h3 class="deal-name">상품명을 적어 주세요<small>구성·용량 (예: 100매 × 10팩)</small></h3>
+        <div class="price-row">
+          <span class="price-was">18,900원</span>
+          <span class="price-now">8,980원</span>
+          <span class="price-rate">52%</span>
+        </div>
+        <p class="deal-meta">무료배송 · 내일 도착 · 후기 4.3만</p>
+        <a class="deal-go" href="여기에-구매링크" target="_blank" rel="noopener sponsored nofollow">쿠팡에서 보기 <span>→</span></a>
+        <p class="deal-note">2026-12-04 기준 쿠팡 와우회원 가격입니다. 가격은 수시로 바뀔 수 있어요.</p>
+      </div>
+    </div>
+         HOT DEAL CARD TEMPLATE 끝
+         ============================================================ -->
+
+  </div>
+
+  <a class="ig" href="https://www.instagram.com/momspick_deal/" target="_blank" rel="noopener">
+    <span class="mark">📸</span>
+    <span>
+      <span class="t">인스타그램 @momspick_deal</span>
+      <span class="s">핫딜 카드로 먼저 만나 보세요</span>
+    </span>
+    <span class="arw">→</span>
+  </a>
+
+  <footer>
+    <p class="notice" id="affiliate-disclosure"><strong>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</strong></p>
+    <p>쿠팡 파트너스 외에 토스쇼핑 쉐어링크 등 다른 제휴 링크를 쓰는 경우에도, 해당 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 구매 금액은 어느 쪽이든 똑같습니다.</p>
+    <p>가격·할인율·배송 조건은 글을 올린 날 확인한 값이며, 쿠팡 판매가와 재고는 수시로 바뀝니다. 정확한 금액은 상품 페이지에서 확인해 주세요.</p>
+    <p>맘스픽 핫딜노트 · 인스타그램 <a href="https://www.instagram.com/momspick_deal/" target="_blank" rel="noopener">@momspick_deal</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
